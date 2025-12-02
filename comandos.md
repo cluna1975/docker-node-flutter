@@ -49,22 +49,17 @@ docker-node-flutter/
 ```
 
 ## Volúmenes
+- `backend/`: Código del backend Node.js
+- `frontend/`: Código del frontend Flutter
+
 ```bash
-# Ver volúmenes creados
-docker volume ls
-
-# Inspeccionar volumen
-docker volume inspect docker-node-flutter_backend-data
-docker volume inspect docker-node-flutter_frontend-data
-
-# Eliminar volúmenes
-docker-compose down -v
+# Ver archivos
+dir backend
+dir frontend
 ```
 
 ## Notas
-- El backend debe estar en carpeta `backend/`
-- El frontend Flutter debe estar en carpeta `frontend/`
-- Volumen `backend-data`: persiste datos del backend en `/app/data`
-- Volumen `frontend-data`: persiste assets del frontend
+- Carpeta `backend/`: código Node.js enlazado al contenedor
+- Carpeta `frontend/`: código Flutter enlazado al contenedor
+- Los cambios en estas carpetas se reflejan en tiempo real
 - Ajusta los puertos según necesites
-- Para producción, usa docker-compose

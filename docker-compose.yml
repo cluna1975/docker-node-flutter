@@ -11,7 +11,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
     volumes:
-      - backend-data:/app/data
+      - ./backend:/app
       - /app/node_modules
     restart: unless-stopped
 
@@ -20,17 +20,11 @@ services:
       context: .
       dockerfile: Dockerfile.flutter
     ports:
-      - "80:80"
+      - "8080:80"
     depends_on:
       - backend
-    environment:
-      - API_URL=http://backend:3000
     volumes:
-      - frontend-data:/usr/share/nginx/html/assets
+      - ./frontend:/app
     restart: unless-stopped
 
-volumes:
-  backend-data:
-    driver: local
-  frontend-data:
-    driver: local
+

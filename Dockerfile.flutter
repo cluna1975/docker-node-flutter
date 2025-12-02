@@ -1,23 +1,19 @@
-FROM debian:latest AS build
-
-RUN apt-get update && apt-get install -y \
-    curl git unzip xz-utils zip libglu1-mesa \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN git clone https://github.com/flutter/flutter.git /flutter
-ENV PATH="/flutter/bin:${PATH}"
-
-RUN flutter doctor -v
-RUN flutter channel stable
-RUN flutter upgrade
+# Use a pre-built Flutter image to speed up the build process
+FROM cirrusci/flutter:stable AS build
 
 WORKDIR /app
+
+# Copy frontend project files
 COPY frontend/pubspec.* ./
 RUN flutter pub get
 
 COPY frontend/ ./
+
+# Build the web application
 RUN flutter build web --release
 
+# --- Serve Stage ---
+# Use a small NGINX image to serve the built web application
 FROM nginx:alpine
 COPY --from=build /app/build/web /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf

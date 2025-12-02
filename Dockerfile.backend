@@ -1,12 +1,19 @@
 FROM node:18-alpine
 
+# Create a non-root user and switch to it
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+USER appuser
+
 WORKDIR /app
 
+# Copy package files and install dependencies
 COPY backend/package*.json ./
-RUN npm ci --only=production
+RUN npm install --production
 
+# Copy the rest of the backend source code
 COPY backend/ ./
 
 EXPOSE 3000
 
-CMD ["node", "server.js"]
+# Use the npm start script to run the application
+CMD ["npm", "start"]
